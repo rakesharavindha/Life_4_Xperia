@@ -1,0 +1,3 @@
+<resources>
+    <string name="a11y_desc">Automatically skips splash, login and intro screens in streaming apps using macros you define.</string>
+</resources>

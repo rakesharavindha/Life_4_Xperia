@@ -1,0 +1,36 @@
+{
+  "_comment": "JSON has no comments, so '_comment' keys (ignored by the app) explain things. Edit freely; the app re-reads this file every time a macro triggers. Tip: turn on Debug overlay to see each step's result.",
+  "macros": {
+    "disney": {
+      "_comment": "Disney+ : skip splash, then dismiss 'continue watching' if it appears. Button texts vary by app version -> use optional + IF_EXISTS.",
+      "package": "com.disney.disneyplus",
+      "timeoutMs": 45000,
+      "cooldownMs": 30000,
+      "skipOnFail": true,
+      "steps": [
+        {"_comment": "Splash animation: give it time. Increase if it fires too early.", "op": "WAIT", "ms": 3000},
+        {"_comment": "Some versions show Skip/Not now on an intro/promo screen.", "op": "CLICK_TEXT", "text": "Skip", "mode": "contains", "timeoutMs": 3000, "optional": true},
+        {"op": "CLICK_TEXT", "text": "Not now", "mode": "contains", "timeoutMs": 2000, "optional": true},
+        {"_comment": "A/B-tested prompt: only act if it exists.",
+         "op": "IF_EXISTS", "text": "Continue watching", "timeoutMs": 2500,
+         "then": [ {"op": "CLICK_TEXT", "text": "No thanks", "mode": "contains", "optional": true},
+                   {"op": "PRESS_BACK", "optional": true} ]}
+      ]
+    },
+    "telegram": {
+      "_comment": "Telegram: land on the Chats list. Back out of any open chat/search a few times (optional = harmless if already there).",
+      "package": "org.telegram.messenger",
+      "timeoutMs": 20000,
+      "cooldownMs": 30000,
+      "skipOnFail": true,
+      "steps": [
+        {"op": "WAIT", "ms": 2000},
+        {"op": "PRESS_BACK", "optional": true},
+        {"op": "WAIT", "ms": 400},
+        {"op": "IF_EXISTS", "desc": "Open navigation menu", "timeoutMs": 1500,
+         "then": [], "else": [ {"op": "PRESS_BACK", "optional": true} ]},
+        {"_comment": "Chats tab label (newer builds have a bottom bar). Ignore if absent.", "op": "CLICK_TEXT", "text": "Chats", "mode": "exact", "timeoutMs": 2000, "optional": true}
+      ]
+    }
+  }
+}
