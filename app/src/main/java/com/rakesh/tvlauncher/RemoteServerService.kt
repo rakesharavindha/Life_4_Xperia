@@ -32,7 +32,7 @@ class RemoteServerService : Service() {
         try {
             server = ServerSocket(port)
             Dbg.log("remote server listening on :$port")
-            while (isActive) {
+            while (scope.isActive) {
                 val sock = server?.accept() ?: break
                 scope.launch { handleClient(sock) }
             }
