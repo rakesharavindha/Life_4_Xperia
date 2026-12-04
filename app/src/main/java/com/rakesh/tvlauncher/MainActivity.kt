@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.compose.foundation.focusable
 
 private const val COLS = 3
 
@@ -41,7 +42,7 @@ class MainActivity : ComponentActivity() {
         Launcher.requestShizukuPermission()
         setContent {
             MaterialTheme(colorScheme = darkColorScheme()) {
-                Box(Modifier.fillMaxSize().background(Color.Black)) {
+                Box(Modifier.fillMaxSize().background(Color.Black).focusable()) {
                     if (showSettings) {
                         SettingsScreen(prefs) { showSettings = false; reload() }
                     } else {
